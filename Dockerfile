@@ -5,7 +5,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PORT=8080 \
     PYTHONUNBUFFERED=1
 
-RUN apt update && apt install -y curl ca-certificates tzdata python3 \
+RUN apt update && apt install -y curl ca-certificates tzdata python3 git wget nano neofetch \
     && ln -snf /usr/share/zoneinfo/$TZ /etc/localtime \
     && dpkg-reconfigure -f noninteractive tzdata \
     && apt clean && rm -rf /var/lib/apt/lists/*
