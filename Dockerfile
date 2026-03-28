@@ -10,7 +10,7 @@ RUN apt update && apt install -y curl ca-certificates tzdata python3 \
     && dpkg-reconfigure -f noninteractive tzdata \
     && apt clean && rm -rf /var/lib/apt/lists/*
 
-RUN curl -sSf https://sshx.io/get | sh \
+RUN curl -sSf https://sshx.io/get | sh
 
 RUN printf '#!/bin/bash\nset -e\necho "{\"status\":\"ok\",\"port\":\"8080\"}" > /health.json\npython3 -m http.server 8080 --directory / &>/dev/null &\nsleep 2\ncurl -sf http://localhost:8080/health.json || echo "Health check pending"\necho "SSHX Terminal Ready"\nexec sshx\n' > /start.sh \
     && chmod +x /start.sh
